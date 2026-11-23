@@ -45,11 +45,9 @@ public class ShootSub {
             block.setPosition(ValuesSub.BlockIn);
         }
     }
-    public void outtake(){
+    public void outtake(boolean out){
         double OuttakeRPM = (ValuesSub.TargetOuttake * ValuesSub.TicksPerRev)/60;
-        double intinrpm = intakein.getVelocity();
-        double intoutrpm = intakeout.getVelocity();
-       if((intinrpm > 10 )|| (intoutrpm > 10)){
+       if((out)){
            outtake.setVelocity(0);
        }
        else{

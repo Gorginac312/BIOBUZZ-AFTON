@@ -29,7 +29,7 @@ public class TeleopOuttakeAuto extends OpMode {
 
     @Override
     public void loop() {
-        shoot.outtake();
+        shoot.outtake(gamepad1.left_trigger > 0.5);
         shoot.intake(gamepad1.left_trigger > 0.5);
         shoot.ramp(gamepad1.left_bumper);
         shoot.Reverse(gamepad1.b);

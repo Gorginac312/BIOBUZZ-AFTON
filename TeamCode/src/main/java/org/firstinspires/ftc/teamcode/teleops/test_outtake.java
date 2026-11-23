@@ -20,7 +20,7 @@ public class test_outtake extends OpMode {
     double currentVelocityTicks;
 
     public void init() {
-        outtake = hardwareMap.get(DcMotorEx.class , "MO1");
+        outtake = hardwareMap.get(DcMotorEx.class , "outtake");
         outtake.setDirection(DcMotor.Direction.REVERSE);
         outtake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         outtake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
