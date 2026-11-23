@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.subsystems.UnfoldSub;
 
 @TeleOp(name = "Teleop2P", group = "Vision")
 
-public class Teleop2P extends OpMode {
+public class TeleopV2 extends OpMode {
     DriveSub drive;
     IntakeSub intake;
     OuttakeSub outtake;
