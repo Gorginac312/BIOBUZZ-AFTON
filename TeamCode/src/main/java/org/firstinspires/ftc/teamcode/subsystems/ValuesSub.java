@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 public class ValuesSub {
-    public static double TargetOuttake = 4200;
+    public static double TargetOuttake = 4000;
     public static double TargetIntake = 6000;
 
     public static double TicksPerRev = 28;
