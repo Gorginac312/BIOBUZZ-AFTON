@@ -1,15 +1,23 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 
+import static android.os.SystemClock.sleep;
+
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.subsystems.ValuesSub;
+import com.pedropathing.ivy.Command;
+
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.sequential;
 public class OuttakeSub {
     DcMotorEx outtake;
     Servo block;
+    double OuttakeRPM = (ValuesSub.TargetOuttake * ValuesSub.TicksPerRev)/60;
 
     public OuttakeSub(HardwareMap hardwareMap){
         outtake = hardwareMap.get(DcMotorEx.class ,"outtake");
@@ -26,7 +34,7 @@ public class OuttakeSub {
 
     }
     public void outtake(boolean out){
-        double OuttakeRPM = (ValuesSub.TargetOuttake * ValuesSub.TicksPerRev)/60;
+
 
         if(out){
             outtake.setVelocity(OuttakeRPM);
@@ -42,6 +50,16 @@ public class OuttakeSub {
         else{
             block.setPosition(ValuesSub.BlockIn);
         }
+    }
+    public Command outtakeAuto() {
+        return sequential(
+                instant(() -> outtake.setVelocity(OuttakeRPM)),
+                waitMs(1000),
+                instant(() -> block.setPosition(ValuesSub.BlockOut)),
+                waitMs(4500),
+                instant(() -> block.setPosition(ValuesSub.BlockIn)),
+                instant(() -> outtake.setVelocity(0))
+        );
     }
     public DcMotorEx getMotor() {
         return outtake;

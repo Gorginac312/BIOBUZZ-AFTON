@@ -1,6 +1,11 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -13,6 +18,7 @@ public class IntakeSub {
     Servo ramp;
     int r = 0;
     boolean lastB = false;
+    double IntakeRPM = (ValuesSub.TargetIntake * ValuesSub.TicksPerRev)/60;
 
     public IntakeSub(HardwareMap hardwareMap){
         intakeout = hardwareMap.get(DcMotorEx.class ,"intakeout");
@@ -28,7 +34,6 @@ public class IntakeSub {
 
     }
     public void intake(boolean Intake){
-        double IntakeRPM = (ValuesSub.TargetIntake * ValuesSub.TicksPerRev)/60;
         if(Intake){
             intakeout.setVelocity(IntakeRPM);
             intakein.setVelocity(IntakeRPM);
@@ -61,6 +66,18 @@ public class IntakeSub {
             }
         }
         lastB = currentB;
+    }
+    public Command intakeAuto() {
+        return sequential(
+                instant(() -> intakein.setVelocity(IntakeRPM)),
+                instant(() -> intakeout.setVelocity(IntakeRPM)),
+                instant(() -> ramp.setPosition(ValuesSub.RampOut)),
+                waitMs(6000),
+                instant(() -> ramp.setPosition(ValuesSub.RampIn)),
+                waitMs(2000),
+                instant(() -> intakein.setVelocity(0)),
+                instant(() -> intakeout.setVelocity(0))
+        );
     }
     public DcMotorEx getMotorIn() {
         return intakein;

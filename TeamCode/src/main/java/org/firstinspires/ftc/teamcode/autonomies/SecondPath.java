@@ -24,8 +24,8 @@ public class SecondPath extends OpMode{
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose scorePose = poseFactory.of(85.3375, 106.3881, 90);
-    private final Pose flowerPose1 = poseFactory.of(131.6418, 94.6157, 360);
+    private final Pose scorePose = poseFactory.of(83.847, 115, 90);
+    private final Pose flowerPose1 = poseFactory.of(126, 97, 360);
 
 
 

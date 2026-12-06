@@ -26,8 +26,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class ThirdPath extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose scorePose = poseFactory.of(85.1311, 106.0645, 90);
-    private final Pose flowerPose1 = poseFactory.of(131.7841, 94.2834, 360);
+    private final Pose scorePose = poseFactory.of(83.847, 115, 90);
+    private final Pose flowerPose1 = poseFactory.of(126, 97, 0);
 
 
 
@@ -38,7 +38,7 @@ public class ThirdPath extends OpMode {
 
         follower = Constants.create(hardwareMap);
 
-        follower.setPose(scorePose);
+        follower.setPose(flowerPose1);
         follower.update();
 
         telemetry.addLine("Autonomous initialized");
@@ -73,7 +73,7 @@ public class ThirdPath extends OpMode {
 
 
     private Path flowerToScore() {
-        return line(flowerPose1, scorePose).linear(flowerPose1, scorePose);
+        return line(flowerPose1, scorePose).linear(flowerPose1, scorePose).constant(scorePose);
     }
     private Command autoRoutine() {
         return sequential(

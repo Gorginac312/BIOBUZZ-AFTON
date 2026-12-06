@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import com.pedropathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.IntakeSub;
+import org.firstinspires.ftc.teamcode.subsystems.OuttakeSub;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
@@ -25,12 +27,11 @@ import static com.pedropathing.ivy.commands.Commands.waitMs;
 public class AutoTest1 extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose startPose = poseFactory.of(133.6372, 54.8685, 90);
-    private final Pose controlPose = poseFactory.of(131.2841, 77.8003, 90);
-    private final Pose controlPose2 = poseFactory.of(116.0468, 94.2845, 90);
-    private final Pose scorePose = poseFactory.of(85.1311, 106.0645, 90);
-    private final Pose flowerPose1 = poseFactory.of(131.7841, 94.2834, 360);
-
+    private final Pose startPose = poseFactory.of(86.4109, 133.579, 90);
+    private final Pose scorePose = poseFactory.of(90, 115, 90);
+    private final Pose flowerPose1 = poseFactory.of(128, 97, 360);
+    OuttakeSub outtake;
+    IntakeSub intake;
 
 
 
@@ -42,6 +43,8 @@ public class AutoTest1 extends OpMode {
 
         follower.setPose(startPose);
         follower.update();
+        outtake = new OuttakeSub(hardwareMap);
+        intake = new IntakeSub(hardwareMap);
 
         telemetry.addLine("Autonomous initialized");
         telemetry.addData("Start X", startPose.x());
@@ -67,8 +70,11 @@ public class AutoTest1 extends OpMode {
         telemetry.addData("Follower Mode", follower.mode());
         telemetry.addData("Actual Heading",
                 Math.toDegrees(follower.pose().heading()));
-        telemetry.addData("target start heading", Math.toDegrees(follower.poseAt(0.0).heading()));
-        telemetry.addData("target end heading", Math.toDegrees(follower.poseAt(1.0).heading()));
+        if(follower.currentSegment() != null) {
+            telemetry.addData("target start heading", Math.toDegrees(follower.poseAt(0.0).heading()));
+            telemetry.addData("target end heading", Math.toDegrees(follower.poseAt(1.0).heading()));
+        }
+
 
 
 
@@ -77,21 +83,24 @@ public class AutoTest1 extends OpMode {
 
     }
     private Path startToScore() {
-        return curve(startPose,controlPose,controlPose2, scorePose).constant(startPose);
+        return line(startPose, scorePose).linear(startPose, scorePose).constant(startPose);
     }
     private Path flower() {
-        return line(scorePose, flowerPose1).linear(scorePose, flowerPose1);
+        return line(scorePose, flowerPose1).linear(scorePose, flowerPose1).facingPoint(flowerPose1);
     }
     private Path flowerToScore() {
-        return line(flowerPose1, scorePose).linear(flowerPose1, scorePose);
+        return line(flowerPose1, scorePose).linear(flowerPose1, scorePose).constant(scorePose);
     }
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToScore()),
-                waitMs(6700),
+                outtake.outtakeAuto(),
+                waitMs(3000),
                 follow(follower, flower()),
-                waitMs(6700),
-                follow(follower,flowerToScore())
+                intake.intakeAuto(),
+                waitMs(3000),
+                follow(follower,flowerToScore()),
+                outtake.outtakeAuto()
         );
     }
 }

@@ -23,8 +23,9 @@ public class FirstPath extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(133.6372, 54.8685, 90);
-    private final Pose controlPose = poseFactory.of(124.4863, 87.1024, 90);
-    private final Pose scorePose = poseFactory.of(83.847, 100.7244, 90);
+    private final Pose controlPose = poseFactory.of(125, 87.1024, 90);
+    private final Pose controlPose2 = poseFactory.of(115.542, 102.129, 360);
+    private final Pose scorePose = poseFactory.of(83.847, 115, 90);
 
 
 
@@ -73,7 +74,7 @@ public class FirstPath extends OpMode {
 
     }
     private Path startToScore() {
-        return curve(startPose, controlPose, scorePose).constant(startPose);
+        return curve(startPose, controlPose, controlPose2, scorePose).constant(startPose);
     }
 
     private Command autoRoutine() {
