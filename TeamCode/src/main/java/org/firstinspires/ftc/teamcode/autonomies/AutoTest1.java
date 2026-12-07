@@ -97,7 +97,7 @@ public class AutoTest1 extends OpMode {
                 outtake.outtakeAuto(),
                 waitMs(3000),
                 follow(follower, flower()),
-                intake.intakeAuto(),
+                intake.intakeAutoRamp(),
                 waitMs(3000),
                 follow(follower,flowerToScore()),
                 outtake.outtakeAuto()

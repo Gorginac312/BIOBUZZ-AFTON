@@ -18,7 +18,8 @@ public class IntakeSub {
     Servo ramp;
     int r = 0;
     boolean lastB = false;
-    double IntakeRPM = (ValuesSub.TargetIntake * ValuesSub.TicksPerRev)/60;
+    double IntakeInRPM = (ValuesSub.TargetIntakeIn * ValuesSub.TicksPerRev)/60;
+    double IntakeOutRPM = (ValuesSub.TargetIntakeOut * ValuesSub.TicksPerRev)/60;
 
     public IntakeSub(HardwareMap hardwareMap){
         intakeout = hardwareMap.get(DcMotorEx.class ,"intakeout");
@@ -35,8 +36,8 @@ public class IntakeSub {
     }
     public void intake(boolean Intake){
         if(Intake){
-            intakeout.setVelocity(IntakeRPM);
-            intakein.setVelocity(IntakeRPM);
+            intakeout.setVelocity(IntakeOutRPM);
+            intakein.setVelocity(IntakeInRPM);
         }
         else{
             intakeout.setPower(0);
@@ -67,14 +68,23 @@ public class IntakeSub {
         }
         lastB = currentB;
     }
-    public Command intakeAuto() {
+    public Command intakeAutoRamp() {
         return sequential(
-                instant(() -> intakein.setVelocity(IntakeRPM)),
-                instant(() -> intakeout.setVelocity(IntakeRPM)),
+                instant(() -> intakein.setVelocity(IntakeInRPM)),
+                instant(() -> intakeout.setVelocity(IntakeOutRPM)),
                 instant(() -> ramp.setPosition(ValuesSub.RampOut)),
                 waitMs(6000),
                 instant(() -> ramp.setPosition(ValuesSub.RampIn)),
                 waitMs(2000),
+                instant(() -> intakein.setVelocity(0)),
+                instant(() -> intakeout.setVelocity(0))
+        );
+    }
+    public Command intakeAuto() {
+        return sequential(
+                instant(() -> intakein.setVelocity(IntakeInRPM)),
+                instant(() -> intakeout.setVelocity(IntakeOutRPM)),
+                waitMs(6000),
                 instant(() -> intakein.setVelocity(0)),
                 instant(() -> intakeout.setVelocity(0))
         );

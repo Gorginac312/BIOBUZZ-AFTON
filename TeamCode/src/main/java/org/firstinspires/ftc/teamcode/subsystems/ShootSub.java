@@ -14,6 +14,9 @@ public class ShootSub {
     Servo ramp;
     int r = 0;
     boolean lastB = false;
+    double IntakeInRPM = (ValuesSub.TargetIntakeIn * ValuesSub.TicksPerRev)/60;
+    double IntakeOutRPM = (ValuesSub.TargetIntakeOut * ValuesSub.TicksPerRev)/60;
+
 
     public ShootSub(HardwareMap hardwareMap){
         intakeout = hardwareMap.get(DcMotorEx.class ,"intakeout");
@@ -55,10 +58,9 @@ public class ShootSub {
        }
     }
     public void intake(boolean Intake){
-        double IntakeRPM = (ValuesSub.TargetIntake * ValuesSub.TicksPerRev)/60;
         if(Intake){
-            intakeout.setVelocity(IntakeRPM);
-            intakein.setVelocity(IntakeRPM);
+            intakeout.setVelocity(IntakeOutRPM);
+            intakein.setVelocity(IntakeInRPM);
         }
         else{
             intakeout.setPower(0);
