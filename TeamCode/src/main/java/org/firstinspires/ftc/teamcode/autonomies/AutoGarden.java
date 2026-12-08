@@ -34,6 +34,7 @@ public class AutoGarden extends OpMode {
     private final Pose controlPose2 = poseFactory.of(32.6116, 102.0955, 90);
     private final Pose scorePose2 = poseFactory.of(59.576, 117.3479, 90);
     private final Pose flowerPose1 = poseFactory.of(46.9226, 128.5709, 90);
+    private final Pose parkPose = poseFactory.of(133.4307, 21.2718, 270);
     OuttakeSub outtake;
     IntakeSub intake;
 
@@ -96,6 +97,9 @@ public class AutoGarden extends OpMode {
 
     public Path score2() {
         return line(flowerPose1, scorePose2).linear(flowerPose1, scorePose2).constant(scorePose2);
+    }
+    public Path park() {
+        return line(scorePose2, parkPose).linear(scorePose2, parkPose).constant(parkPose);
     }
     private Command autoRoutine() {
         return sequential(

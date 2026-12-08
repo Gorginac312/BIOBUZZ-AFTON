@@ -30,6 +30,7 @@ public class AutoFlower extends OpMode {
     private final Pose startPose = poseFactory.of(86.4109, 133.579, 90);
     private final Pose scorePose = poseFactory.of(90, 115, 90);
     private final Pose flowerPose1 = poseFactory.of(130, 97, 360);
+    private final Pose parkPose = poseFactory.of(133.4307, 21.2718, 270);
     OuttakeSub outtake;
     IntakeSub intake;
 
@@ -90,6 +91,9 @@ public class AutoFlower extends OpMode {
     }
     private Path flowerToScore() {
         return line(flowerPose1, scorePose).linear(flowerPose1, scorePose).constant(scorePose);
+    }
+    public Path park() {
+        return line(scorePose, parkPose).linear(scorePose, parkPose).constant(parkPose);
     }
     private Command autoRoutine() {
         return sequential(

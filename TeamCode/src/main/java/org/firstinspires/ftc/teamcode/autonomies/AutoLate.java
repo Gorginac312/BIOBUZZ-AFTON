@@ -30,19 +30,11 @@ public class AutoLate extends OpMode {
     private final Pose startPose = poseFactory.of(82.4753, 8, 270);
     private final Pose scorePose = poseFactory.of(79.4067, 29.8584, 270);
     private final Pose flowerPose = poseFactory.of(94.4862, 9.4114, 90);
+    private final Pose parkPose = poseFactory.of(133.4307, 21.2718, 270);
     OuttakeSub outtake;
     IntakeSub intake;
 
 
-    public Path startToScore() {
-        return line(startPose, scorePose).constant(scorePose);
-    }
-    public Path scoreToFlower() {
-        return line(scorePose, flowerPose).facingPoint(flowerPose);
-    }
-    public Path flowerToScore() {
-       return line(flowerPose, scorePose).linear(flowerPose, scorePose).constant(scorePose);
-    }
 
 
     @Override
@@ -85,6 +77,19 @@ public class AutoLate extends OpMode {
             telemetry.addData("target end heading", Math.toDegrees(follower.poseAt(1.0).heading()));
         }
     }
+    public Path startToScore() {
+        return line(startPose, scorePose).constant(scorePose);
+    }
+    public Path scoreToFlower() {
+        return line(scorePose, flowerPose).facingPoint(flowerPose);
+    }
+    public Path flowerToScore() {
+        return line(flowerPose, scorePose).linear(flowerPose, scorePose).constant(scorePose);
+    }
+    public Path park() {
+        return line(scorePose, parkPose).linear(scorePose, parkPose).constant(parkPose);
+    }
+
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToScore()),
