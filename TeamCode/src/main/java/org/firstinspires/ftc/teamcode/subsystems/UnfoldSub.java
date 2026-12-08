@@ -3,6 +3,11 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -32,6 +37,14 @@ public class UnfoldSub {
             unfold.setPower(0.0);
             d = 2;
         }
+    }
+    public Command unfoldAuto() {
+        return sequential(
+                instant(() -> unfold.setPower(ValuesSub.UnfoldPower)),
+                instant(() -> waitMs(4000)),
+                instant(() -> unfold.setPower(0.0))
+
+        );
     }
 }
 

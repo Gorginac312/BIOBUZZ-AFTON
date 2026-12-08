@@ -9,6 +9,7 @@ import com.pedropathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSub;
 import org.firstinspires.ftc.teamcode.subsystems.OuttakeSub;
+import org.firstinspires.ftc.teamcode.subsystems.UnfoldSub;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
@@ -33,6 +34,7 @@ public class AutoFlower extends OpMode {
     private final Pose parkPose = poseFactory.of(133.4307, 21.2718, 270);
     OuttakeSub outtake;
     IntakeSub intake;
+    UnfoldSub unfold;
 
 
 
@@ -46,6 +48,7 @@ public class AutoFlower extends OpMode {
         follower.update();
         outtake = new OuttakeSub(hardwareMap);
         intake = new IntakeSub(hardwareMap);
+        unfold = new UnfoldSub(hardwareMap);
 
         telemetry.addLine("Autonomous initialized");
         telemetry.addData("Start X", startPose.x());
@@ -98,6 +101,7 @@ public class AutoFlower extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToScore()),
+                unfold.unfoldAuto(),
                 outtake.outtakeAuto(),
                 waitMs(3000),
                 follow(follower, flower()),
