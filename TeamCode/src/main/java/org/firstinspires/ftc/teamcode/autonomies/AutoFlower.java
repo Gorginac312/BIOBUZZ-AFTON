@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.autonomies;
 
+
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -21,23 +23,19 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.pedropathing.ivy.Command;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 
-@Autonomous(name = "AutoRedGarden", group = "Autonomous")
-public class AutoRedGarden extends OpMode {
-
+@Autonomous(name = "AutoFlower", group = "Autonomous")
+public class AutoFlower extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-
-    private final Pose startPose = poseFactory.of(54.9267, 8, 90);
-    private final Pose scorePose = poseFactory.of(54.7202, 27.7118, 270);
-    private final Pose gardenPose = poseFactory.of(8.6203, 10.8425, 270);
-    private final Pose controlPose1 = poseFactory.of(22.3674, 76.5616, 90);
-    private final Pose controlPose2 = poseFactory.of(32.6116, 102.0955, 90);
-    private final Pose scorePose2 = poseFactory.of(59.576, 117.3479, 90);
-    private final Pose flowerPose1 = poseFactory.of(46.9226, 128.5709, 90);
+    private final Pose startPose = poseFactory.of(86.4109, 133.579, 90);
+    private final Pose scorePose = poseFactory.of(90, 115, 90);
+    private final Pose flowerPose1 = poseFactory.of(130, 97, 360);
     OuttakeSub outtake;
     IntakeSub intake;
 
 
+
+    @Override
     public void init() {
         Scheduler.reset();
 
@@ -72,49 +70,37 @@ public class AutoRedGarden extends OpMode {
         telemetry.addData("Follower Mode", follower.mode());
         telemetry.addData("Actual Heading",
                 Math.toDegrees(follower.pose().heading()));
-        if (follower.currentSegment() != null) {
+        if(follower.currentSegment() != null) {
             telemetry.addData("target start heading", Math.toDegrees(follower.poseAt(0.0).heading()));
             telemetry.addData("target end heading", Math.toDegrees(follower.poseAt(1.0).heading()));
         }
-    }
 
-    public Path startToScore() {
-        return line(startPose, scorePose).constant(scorePose);
-    }
 
-    public Path garden() {
-        return line(scorePose, gardenPose).facingPoint(gardenPose);
-    }
 
-    public Path score() {
-        return curve(gardenPose,controlPose1,controlPose2, scorePose2).constant(scorePose2);
-    }
 
-    public Path flower() {
-        return line(scorePose2, flowerPose1).facingPoint(flowerPose1);
-    }
 
-    public Path score2() {
-        return line(flowerPose1, scorePose2).linear(flowerPose1, scorePose2).constant(scorePose2);
+        telemetry.update();
+
+    }
+    private Path startToScore() {
+        return line(startPose, scorePose).linear(startPose, scorePose).constant(startPose);
+    }
+    private Path flower() {
+        return line(scorePose, flowerPose1).linear(scorePose, flowerPose1).facingPoint(flowerPose1);
+    }
+    private Path flowerToScore() {
+        return line(flowerPose1, scorePose).linear(flowerPose1, scorePose).constant(scorePose);
     }
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToScore()),
                 outtake.outtakeAuto(),
                 waitMs(3000),
-                follow(follower, garden()),
-                intake.intakeAuto(),
-                waitMs(3000),
-                follow(follower, score()),
-                outtake.outtakeAuto(),
-                waitMs(3000),
                 follow(follower, flower()),
-                intake.intakeAuto(),
+                intake.intakeAutoRamp(),
                 waitMs(3000),
-                follow(follower, score2()),
+                follow(follower,flowerToScore()),
                 outtake.outtakeAuto()
         );
     }
-
-
 }
