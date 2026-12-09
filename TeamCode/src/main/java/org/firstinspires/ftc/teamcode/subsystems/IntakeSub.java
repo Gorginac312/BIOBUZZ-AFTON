@@ -89,6 +89,20 @@ public class IntakeSub {
                 instant(() -> intakeout.setVelocity(0))
         );
     }
+    public Command rampSetMode() {
+        return sequential(
+                waitMs(3000),
+                instant(() -> ramp.setPosition(ValuesSub.RampOut))
+
+        );
+    }
+    public Command intakeSetMode() {
+        return sequential(
+                waitMs(5000),
+                instant(() -> intakein.setVelocity(IntakeInRPM)),
+                instant(() -> intakeout.setVelocity(IntakeOutRPM))
+        );
+    }
     public DcMotorEx getMotorIn() {
         return intakein;
     }

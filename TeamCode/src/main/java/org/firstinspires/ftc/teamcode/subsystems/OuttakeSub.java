@@ -18,6 +18,7 @@ public class OuttakeSub {
     DcMotorEx outtake;
     Servo block;
     double OuttakeRPM = (ValuesSub.TargetOuttake * ValuesSub.TicksPerRev)/60;
+    IntakeSub intake;
 
     public OuttakeSub(HardwareMap hardwareMap){
         outtake = hardwareMap.get(DcMotorEx.class ,"outtake");
@@ -30,6 +31,7 @@ public class OuttakeSub {
 
         outtake.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         outtake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        intake = new IntakeSub(hardwareMap);
 
 
     }
@@ -53,6 +55,7 @@ public class OuttakeSub {
     }
     public Command outtakeAuto() {
         return sequential(
+                instant(() -> block.setPosition(ValuesSub.BlockIn)),
                 instant(() -> outtake.setVelocity(OuttakeRPM)),
                 waitMs(1000),
                 instant(() -> block.setPosition(ValuesSub.BlockOut)),

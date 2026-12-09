@@ -40,8 +40,13 @@ public class UnfoldSub {
     }
     public Command unfoldAuto() {
         return sequential(
-                instant(() -> unfold.setPower(ValuesSub.UnfoldPower)),
-                instant(() -> waitMs(4000)),
+                instant(() -> {
+                    unfold.setTargetPosition(ValuesSub.UnfoldTicks);
+                    unfold.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                    unfold.setPower(ValuesSub.UnfoldPower);
+
+                }),
+                waitMs(4000),
                 instant(() -> unfold.setPower(0.0))
 
         );

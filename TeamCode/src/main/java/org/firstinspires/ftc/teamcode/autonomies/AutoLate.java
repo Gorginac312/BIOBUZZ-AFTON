@@ -7,6 +7,7 @@ import com.pedropathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSub;
 import org.firstinspires.ftc.teamcode.subsystems.OuttakeSub;
+import org.firstinspires.ftc.teamcode.subsystems.UnfoldSub;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
@@ -14,6 +15,7 @@ import static com.pedropathing.api.Paths.*;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -27,12 +29,15 @@ public class AutoLate extends OpMode {
 
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose startPose = poseFactory.of(82.4753, 8, 270);
-    private final Pose scorePose = poseFactory.of(79.4067, 29.8584, 270);
-    private final Pose flowerPose = poseFactory.of(94.4862, 9.4114, 90);
-    private final Pose parkPose = poseFactory.of(133.4307, 21.2718, 270);
+
+    private final Pose startPose = poseFactory.of(78.5398, 8.3578, 270);
+    private final Pose scorePose = poseFactory.of(78, 22, 270);
+    private final Pose flowerPose = poseFactory.of(94.151, 16, 270);
+    private final Pose parkPose = poseFactory.of(130, 23.0377, 270);
+
     OuttakeSub outtake;
     IntakeSub intake;
+    UnfoldSub unfold;
 
 
 
@@ -47,6 +52,7 @@ public class AutoLate extends OpMode {
         follower.update();
         outtake = new OuttakeSub(hardwareMap);
         intake = new IntakeSub(hardwareMap);
+        unfold = new UnfoldSub(hardwareMap);
 
         telemetry.addLine("Autonomous initialized");
         telemetry.addData("Start X", startPose.x());
@@ -81,7 +87,7 @@ public class AutoLate extends OpMode {
         return line(startPose, scorePose).constant(scorePose);
     }
     public Path scoreToFlower() {
-        return line(scorePose, flowerPose).facingPoint(flowerPose);
+        return line(scorePose, flowerPose).linear(scorePose, flowerPose).constant(flowerPose);
     }
     public Path flowerToScore() {
         return line(flowerPose, scorePose).linear(flowerPose, scorePose).constant(scorePose);
@@ -92,14 +98,23 @@ public class AutoLate extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, startToScore()),
-                outtake.outtakeAuto(),
+                waitMs(10000),
+                parallel(
+                        unfold.unfoldAuto(),
+                        follow(follower, startToScore())
+                ),
+                parallel(
+                        outtake.outtakeAuto(),
+                        intake.rampSetMode(),
+                        intake.intakeSetMode()
+                ),
                 waitMs(3000),
                 follow(follower, scoreToFlower()),
                 intake.intakeAutoRamp(),
                 waitMs(3000),
                 follow(follower,flowerToScore()),
-                outtake.outtakeAuto()
+                outtake.outtakeAuto(),
+                follow(follower, park())
         );
     }
 }

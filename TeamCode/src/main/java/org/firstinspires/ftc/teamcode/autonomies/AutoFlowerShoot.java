@@ -17,6 +17,7 @@ import static com.pedropathing.api.Paths.*;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -24,14 +25,15 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.pedropathing.ivy.Command;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 
-@Autonomous(name = "AutoFlower", group = "Autonomous")
-public class AutoFlower extends OpMode {
+@Autonomous(name = "AutoFlowerhoot", group = "Autonomous")
+public class AutoFlowerShoot extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(86.4109, 133.579, 90);
-    private final Pose scorePose = poseFactory.of(90, 115, 90);
-    private final Pose flowerPose1 = poseFactory.of(130, 97, 360);
-    private final Pose parkPose = poseFactory.of(133.4307, 21.2718, 270);
+    private final Pose scorePose = poseFactory.of(90, 118, 90);
+    private final Pose scorePoseControl1 = poseFactory.of(131.9058, 80.3924, 0);
+    private final Pose flowerPose1 = poseFactory.of(128, 97, 360);
+    private final Pose parkPose = poseFactory.of(135, 48, 270);
     OuttakeSub outtake;
     IntakeSub intake;
     UnfoldSub unfold;
@@ -90,25 +92,32 @@ public class AutoFlower extends OpMode {
         return line(startPose, scorePose).linear(startPose, scorePose).constant(startPose);
     }
     private Path flower() {
-        return line(scorePose, flowerPose1).linear(scorePose, flowerPose1).facingPoint(flowerPose1);
+        return line(scorePose, flowerPose1).linear(scorePose, flowerPose1).facingPoint(flowerPose1).with(Constants.foresightConfig.maxPathSpeed.at(0.5));
     }
     private Path flowerToScore() {
         return line(flowerPose1, scorePose).linear(flowerPose1, scorePose).constant(scorePose);
     }
     public Path park() {
-        return line(scorePose, parkPose).linear(scorePose, parkPose).constant(parkPose);
+        return curve(scorePose,scorePoseControl1, parkPose).linear(scorePose, parkPose).constant(parkPose);
     }
     private Command autoRoutine() {
         return sequential(
-                follow(follower, startToScore()),
-                unfold.unfoldAuto(),
-                outtake.outtakeAuto(),
+                parallel(
+                        follow(follower, startToScore()),
+                        unfold.unfoldAuto()
+                ),
+                parallel(
+                        outtake.outtakeAuto(),
+                        intake.rampSetMode(),
+                        intake.intakeSetMode()
+                ),
                 waitMs(3000),
                 follow(follower, flower()),
                 intake.intakeAutoRamp(),
                 waitMs(3000),
                 follow(follower,flowerToScore()),
-                outtake.outtakeAuto()
+                outtake.outtakeAuto(),
+                follow(follower,park())
         );
     }
 }
