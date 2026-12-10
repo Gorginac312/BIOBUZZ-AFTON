@@ -26,14 +26,15 @@ import static com.pedropathing.ivy.commands.Commands.waitMs;
 @Autonomous(name = "AutoLate", group = "Autonomous")
 public class AutoLate extends OpMode {
 
-
+//5280
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose startPose = poseFactory.of(78.5398, 8.3578, 270);
-    private final Pose scorePose = poseFactory.of(78, 22, 270);
-    private final Pose flowerPose = poseFactory.of(94.151, 16, 270);
-    private final Pose parkPose = poseFactory.of(130, 23.0377, 270);
+    private final Pose startPose = poseFactory.of(79.6131, 7.6422, 270);
+    private final Pose scorePose = poseFactory.of(81, 20.2579, 277);
+    private final Pose flowerPose = poseFactory.of(94.151, 14.0449, 270);
+    private final Pose flowerPoseControl1 = poseFactory.of(102.2338, 40.1865, 0);
+    private final Pose parkPose = poseFactory.of(132, 22, 270);
 
     OuttakeSub outtake;
     IntakeSub intake;
@@ -87,7 +88,7 @@ public class AutoLate extends OpMode {
         return line(startPose, scorePose).constant(scorePose);
     }
     public Path scoreToFlower() {
-        return line(scorePose, flowerPose).linear(scorePose, flowerPose).constant(flowerPose);
+        return curve(scorePose,flowerPoseControl1, flowerPose).linear(scorePose, flowerPose).constant(flowerPose);
     }
     public Path flowerToScore() {
         return line(flowerPose, scorePose).linear(flowerPose, scorePose).constant(scorePose);
@@ -98,22 +99,20 @@ public class AutoLate extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                waitMs(10000),
                 parallel(
                         unfold.unfoldAuto(),
                         follow(follower, startToScore())
                 ),
+                waitMs(10000),
                 parallel(
                         outtake.outtakeAuto(),
                         intake.rampSetMode(),
                         intake.intakeSetMode()
                 ),
-                waitMs(3000),
                 follow(follower, scoreToFlower()),
                 intake.intakeAutoRamp(),
-                waitMs(3000),
-                follow(follower,flowerToScore()),
-                outtake.outtakeAuto(),
+                //follow(follower,flowerToScore()),
+                //outtake.outtakeAuto(),
                 follow(follower, park())
         );
     }

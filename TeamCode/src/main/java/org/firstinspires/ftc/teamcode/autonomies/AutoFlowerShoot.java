@@ -32,7 +32,7 @@ public class AutoFlowerShoot extends OpMode {
     private final Pose startPose = poseFactory.of(86.4109, 133.579, 90);
     private final Pose scorePose = poseFactory.of(90, 118, 90);
     private final Pose scorePoseControl1 = poseFactory.of(131.9058, 80.3924, 0);
-    private final Pose flowerPose1 = poseFactory.of(128, 97, 360);
+    private final Pose flowerPose1 = poseFactory.of(128.5, 97, 360);
     private final Pose parkPose = poseFactory.of(135, 48, 270);
     OuttakeSub outtake;
     IntakeSub intake;
@@ -104,17 +104,16 @@ public class AutoFlowerShoot extends OpMode {
         return sequential(
                 parallel(
                         follow(follower, startToScore()),
-                        unfold.unfoldAuto()
+                        unfold.unfoldAuto(),
+                        outtake.outtakeSetMode()
                 ),
                 parallel(
                         outtake.outtakeAuto(),
                         intake.rampSetMode(),
                         intake.intakeSetMode()
                 ),
-                waitMs(3000),
                 follow(follower, flower()),
                 intake.intakeAutoRamp(),
-                waitMs(3000),
                 follow(follower,flowerToScore()),
                 outtake.outtakeAuto(),
                 follow(follower,park())

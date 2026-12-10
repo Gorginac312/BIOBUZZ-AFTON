@@ -46,7 +46,7 @@ public class UnfoldSub {
                     unfold.setPower(ValuesSub.UnfoldPower);
 
                 }),
-                waitMs(4000),
+                waitMs(3200),
                 instant(() -> unfold.setPower(0.0))
 
         );

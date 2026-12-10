@@ -73,7 +73,7 @@ public class IntakeSub {
                 instant(() -> intakein.setVelocity(IntakeInRPM)),
                 instant(() -> intakeout.setVelocity(IntakeOutRPM)),
                 instant(() -> ramp.setPosition(ValuesSub.RampOut)),
-                waitMs(6000),
+                waitMs(3000),
                 instant(() -> ramp.setPosition(ValuesSub.RampIn)),
                 waitMs(2000),
                 instant(() -> intakein.setVelocity(0)),
