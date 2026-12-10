@@ -74,8 +74,8 @@ public class IntakeSub {
                 instant(() -> intakeout.setVelocity(IntakeOutRPM)),
                 instant(() -> ramp.setPosition(ValuesSub.RampOut)),
                 waitMs(3000),
-                instant(() -> ramp.setPosition(ValuesSub.RampIn)),
-                waitMs(2000),
+                //instant(() -> ramp.setPosition(ValuesSub.RampIn)),
+                //waitMs(2000),
                 instant(() -> intakein.setVelocity(0)),
                 instant(() -> intakeout.setVelocity(0))
         );
@@ -89,10 +89,17 @@ public class IntakeSub {
                 instant(() -> intakeout.setVelocity(0))
         );
     }
-    public Command rampSetMode() {
+    public Command rampSetModeOut() {
         return sequential(
                 waitMs(3000),
                 instant(() -> ramp.setPosition(ValuesSub.RampOut))
+
+        );
+    }
+    public Command rampSetModeIn() {
+        return sequential(
+                waitMs(3000),
+                instant(() -> ramp.setPosition(ValuesSub.RampIn))
 
         );
     }

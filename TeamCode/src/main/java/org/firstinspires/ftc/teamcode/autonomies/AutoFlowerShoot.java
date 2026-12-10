@@ -109,12 +109,16 @@ public class AutoFlowerShoot extends OpMode {
                 ),
                 parallel(
                         outtake.outtakeAuto(),
-                        intake.rampSetMode(),
+                        intake.rampSetModeOut(),
                         intake.intakeSetMode()
                 ),
                 follow(follower, flower()),
                 intake.intakeAutoRamp(),
-                follow(follower,flowerToScore()),
+                parallel(
+                        outtake.outtakeSetMode(),
+                        follow(follower,flowerToScore()),
+                        intake.rampSetModeIn()
+                ),
                 outtake.outtakeAuto(),
                 follow(follower,park())
         );

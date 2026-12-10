@@ -104,12 +104,15 @@ public class AutoFlowerPark extends OpMode {
                 ),
                 parallel(
                         outtake.outtakeAuto(),
-                        intake.rampSetMode(),
+                        intake.rampSetModeOut(),
                         intake.intakeSetMode()
                 ),
                 follow(follower, flower()),
                 intake.intakeAutoRamp(),
-                follow(follower,park())
+                parallel(
+                        follow(follower,park()),
+                        intake.rampSetModeIn()
+                )
         );
     }
 }

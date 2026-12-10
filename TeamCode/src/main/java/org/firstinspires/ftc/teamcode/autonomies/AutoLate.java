@@ -32,7 +32,7 @@ public class AutoLate extends OpMode {
 
     private final Pose startPose = poseFactory.of(79.6131, 7.6422, 270);
     private final Pose scorePose = poseFactory.of(81, 20.2579, 277);
-    private final Pose flowerPose = poseFactory.of(94.151, 14.0449, 270);
+    private final Pose flowerPose = poseFactory.of(94.151, 15, 270);
     private final Pose flowerPoseControl1 = poseFactory.of(102.2338, 40.1865, 0);
     private final Pose parkPose = poseFactory.of(132, 22, 270);
 
@@ -103,17 +103,22 @@ public class AutoLate extends OpMode {
                         unfold.unfoldAuto(),
                         follow(follower, startToScore())
                 ),
-                waitMs(10000),
+                waitMs(7000),
+                outtake.outtakeSetMode(),
+                waitMs(1000),
                 parallel(
                         outtake.outtakeAuto(),
-                        intake.rampSetMode(),
+                        intake.rampSetModeOut(),
                         intake.intakeSetMode()
                 ),
                 follow(follower, scoreToFlower()),
                 intake.intakeAutoRamp(),
                 //follow(follower,flowerToScore()),
                 //outtake.outtakeAuto(),
-                follow(follower, park())
+                parallel(
+                        intake.rampSetModeIn(),
+                        follow(follower, park())
+                )
         );
     }
 }

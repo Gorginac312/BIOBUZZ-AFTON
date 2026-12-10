@@ -116,14 +116,16 @@ public class AutoGardenFlower extends OpMode {
                 waitMs(3000),
                 follow(follower, score()),
                 parallel(
-                        intake.rampSetMode(),
+                        intake.rampSetModeOut(),
                         outtake.outtakeAuto()
                 ),
                 waitMs(3000),
                 follow(follower, flower()),
-                intake.intakeAuto(),
+                intake.intakeAutoRamp(),
                 waitMs(3000),
-                follow(follower, score2()),
+                parallel(follow(follower, score2()),
+                        intake.rampSetModeIn()
+                ),
                 outtake.outtakeAuto(),
                 follow(follower, park())
         );
