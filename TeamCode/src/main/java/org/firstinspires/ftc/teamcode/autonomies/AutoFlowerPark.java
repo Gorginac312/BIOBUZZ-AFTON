@@ -101,6 +101,7 @@ public class AutoFlowerPark extends OpMode {
                 parallel(
                         follow(follower, startToScore()),
                         outtake.blockSetModeIn(),
+                        outtake.outtakeSetMode(),
                         unfold.unfoldAuto()
                 ),
                 parallel(
