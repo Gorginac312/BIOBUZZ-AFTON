@@ -101,6 +101,7 @@ public class AutoLate extends OpMode {
         return sequential(
                 parallel(
                         unfold.unfoldAuto(),
+                        outtake.blockSetModeIn(),
                         follow(follower, startToScore())
                 ),
                 waitMs(7000),

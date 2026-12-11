@@ -66,6 +66,11 @@ public class OuttakeSub {
                 instant(() -> outtake.setVelocity(0))
         );
     }
+    public Command blockSetModeIn() {
+        return sequential(
+                instant(() -> block.setPosition(ValuesSub.BlockIn))
+        );
+    }
     public Command outtakeSetMode() {
         return sequential(
                 instant(() -> outtake.setVelocity(OuttakeRPM2))

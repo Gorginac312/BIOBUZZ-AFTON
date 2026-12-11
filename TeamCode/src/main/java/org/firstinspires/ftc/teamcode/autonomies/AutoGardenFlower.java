@@ -107,6 +107,7 @@ public class AutoGardenFlower extends OpMode {
         return sequential(
                 parallel(
                         follow(follower, startToScore()),
+                        outtake.blockSetModeIn(),
                         unfold.unfoldAuto()
                 ),
                 outtake.outtakeAuto(),

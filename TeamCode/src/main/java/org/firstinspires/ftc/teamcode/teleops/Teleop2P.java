@@ -6,16 +6,18 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.DriveSub;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSub;
 import org.firstinspires.ftc.teamcode.subsystems.OuttakeSub;
+import org.firstinspires.ftc.teamcode.subsystems.SoundSub;
 import org.firstinspires.ftc.teamcode.subsystems.ValuesSub;
 import org.firstinspires.ftc.teamcode.subsystems.UnfoldSub;
 
 @TeleOp(name = "Teleop2P", group = "Vision")
 
-public class TeleopV2 extends OpMode {
+public class Teleop2P extends OpMode {
     DriveSub drive;
     IntakeSub intake;
     OuttakeSub outtake;
     UnfoldSub unfold;
+    SoundSub sound;
     double ticksPerSecondOuttake;
     double currentOuttake;
     double currentIntakeOut;
@@ -28,6 +30,9 @@ public class TeleopV2 extends OpMode {
         intake = new IntakeSub(hardwareMap);
         outtake = new OuttakeSub(hardwareMap);
         unfold = new UnfoldSub(hardwareMap);
+        sound = new SoundSub(hardwareMap);
+
+        sound.playInitSound();
     }
 
     @Override
@@ -36,9 +41,9 @@ public class TeleopV2 extends OpMode {
                 gamepad1.left_stick_x,
                 gamepad1.right_stick_x,
                 gamepad1.left_bumper);
-        intake.intake(gamepad1.left_trigger > 0.5);
-        intake.ramp(gamepad1.right_bumper);
-        intake.Reverse(gamepad1.b);
+        intake.intake(gamepad1.left_trigger > 0.5 || gamepad2.left_trigger > 0.5);
+        intake.ramp(gamepad1.right_bumper || gamepad2.left_bumper);
+        intake.Reverse(gamepad1.b || gamepad2.b);
         outtake.outtake(gamepad2.right_trigger > 0.5);
         outtake.block(gamepad2.right_bumper);
 

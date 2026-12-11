@@ -104,6 +104,7 @@ public class AutoFlowerShoot extends OpMode {
         return sequential(
                 parallel(
                         follow(follower, startToScore()),
+                        outtake.blockSetModeIn(),
                         unfold.unfoldAuto(),
                         outtake.outtakeSetMode()
                 ),
