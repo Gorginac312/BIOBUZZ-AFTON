@@ -18,7 +18,7 @@ public class OuttakeSub {
     DcMotorEx outtake;
     Servo block;
     double OuttakeRPM = (ValuesSub.TargetOuttake * ValuesSub.TicksPerRev)/60;
-    double OuttakeRPM2 = OuttakeRPM - (250*ValuesSub.TicksPerRev)/60;
+    double OuttakeRPM2 = OuttakeRPM - (150*ValuesSub.TicksPerRev)/60;
     IntakeSub intake;
 
     public OuttakeSub(HardwareMap hardwareMap){

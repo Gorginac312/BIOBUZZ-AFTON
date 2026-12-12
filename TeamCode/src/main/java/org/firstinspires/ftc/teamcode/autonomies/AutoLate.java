@@ -104,7 +104,7 @@ public class AutoLate extends OpMode {
                         outtake.blockSetModeIn(),
                         follow(follower, startToScore())
                 ),
-                waitMs(7000),
+                waitMs(3000),
                 outtake.outtakeSetMode(),
                 waitMs(1000),
                 parallel(
