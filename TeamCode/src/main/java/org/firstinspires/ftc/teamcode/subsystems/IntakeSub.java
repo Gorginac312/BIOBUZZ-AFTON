@@ -32,6 +32,9 @@ public class IntakeSub {
         intakein.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         intakein.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
+        intakein.setVelocityPIDFCoefficients(250,0.0,90.0,15.55);
+        intakeout.setVelocityPIDFCoefficients(23,0.0,10.0,11.84);
+
 
     }
     public void intake(boolean Intake){
@@ -98,7 +101,6 @@ public class IntakeSub {
     }
     public Command rampSetModeIn() {
         return sequential(
-                waitMs(3000),
                 instant(() -> ramp.setPosition(ValuesSub.RampIn))
 
         );
