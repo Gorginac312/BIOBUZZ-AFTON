@@ -32,8 +32,8 @@ public class IntakeSub {
         intakein.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         intakein.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        intakein.setVelocityPIDFCoefficients(250,0.0,90.0,15.55);
-        intakeout.setVelocityPIDFCoefficients(23,0.0,10.0,11.84);
+        intakein.setVelocityPIDFCoefficients(250,0.0,90.0,18.55);
+        intakeout.setVelocityPIDFCoefficients(23,0.0,10.0,15);
 
 
     }
@@ -76,11 +76,7 @@ public class IntakeSub {
                 instant(() -> intakein.setVelocity(IntakeInRPM)),
                 instant(() -> intakeout.setVelocity(IntakeOutRPM)),
                 instant(() -> ramp.setPosition(ValuesSub.RampOut)),
-                waitMs(3000),
-                //instant(() -> ramp.setPosition(ValuesSub.RampIn)),
-                //waitMs(2000),
-                instant(() -> intakein.setVelocity(0)),
-                instant(() -> intakeout.setVelocity(0))
+                waitMs(3000)
         );
     }
     public Command intakeAuto() {
@@ -110,6 +106,18 @@ public class IntakeSub {
                 waitMs(5000),
                 instant(() -> intakein.setVelocity(IntakeInRPM)),
                 instant(() -> intakeout.setVelocity(IntakeOutRPM))
+        );
+    }
+    public Command intakeSetModeNoWait() {
+        return sequential(
+                instant(() -> intakein.setVelocity(IntakeInRPM)),
+                instant(() -> intakeout.setVelocity(IntakeOutRPM))
+        );
+    }
+    public Command intakeSetModeOffNoWait() {
+        return sequential(
+                instant(() -> intakein.setVelocity(0)),
+                instant(() -> intakeout.setVelocity(0))
         );
     }
     public DcMotorEx getMotorIn() {

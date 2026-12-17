@@ -26,7 +26,7 @@ public class AutoFlowerPark extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(86.4109, 133.579, 90);
-    private final Pose scorePose = poseFactory.of(90, 118, 90);
+    private final Pose scorePose = poseFactory.of(88, 118, 90);
     private final Pose scorePoseControl1 = poseFactory.of(131.9058, 80.3924, 0);
     private final Pose flowerPose1 = poseFactory.of(128.5, 97, 360);
     private final Pose parkPose = poseFactory.of(135, 48, 270);
@@ -114,7 +114,8 @@ public class AutoFlowerPark extends OpMode {
                 parallel(
                         follow(follower,park()),
                         intake.rampSetModeIn()
-                )
+                ),
+                intake.intakeSetModeOffNoWait()
         );
     }
 }

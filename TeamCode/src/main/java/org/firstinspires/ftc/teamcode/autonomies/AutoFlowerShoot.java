@@ -30,9 +30,11 @@ public class AutoFlowerShoot extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(86.4109, 133.579, 90);
-    private final Pose scorePose = poseFactory.of(90, 118, 90);
+    private final Pose scorePose = poseFactory.of(88, 118, 90);
     private final Pose scorePoseControl1 = poseFactory.of(131.9058, 80.3924, 0);
     private final Pose flowerPose1 = poseFactory.of(128.5, 97, 360);
+    private final Pose scorePose2Control1 = poseFactory.of(141.5, 23.7428, 0);
+    private final Pose scorePose2 = poseFactory.of(83, 19, 270);
     private final Pose parkPose = poseFactory.of(135, 48, 270);
     OuttakeSub outtake;
     IntakeSub intake;
@@ -95,7 +97,7 @@ public class AutoFlowerShoot extends OpMode {
         return line(scorePose, flowerPose1).linear(scorePose, flowerPose1).facingPoint(flowerPose1).with(Constants.foresightConfig.maxPathSpeed.at(0.5));
     }
     private Path flowerToScore() {
-        return line(flowerPose1, scorePose).linear(flowerPose1, scorePose).constant(scorePose);
+        return curve(flowerPose1,scorePose2Control1, scorePose2).linear(flowerPose1, scorePose2).constant(scorePose2);
     }
     public Path park() {
         return curve(scorePose,scorePoseControl1, parkPose).linear(scorePose, parkPose).constant(parkPose);
@@ -120,7 +122,10 @@ public class AutoFlowerShoot extends OpMode {
                         follow(follower,flowerToScore()),
                         intake.rampSetModeIn()
                 ),
-                outtake.outtakeAuto(),
+                parallel(
+                        outtake.outtakeAuto(),
+                        intake.intakeSetModeOffNoWait()
+                ),
                 follow(follower,park())
         );
     }

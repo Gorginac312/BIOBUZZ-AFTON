@@ -60,8 +60,7 @@ public class OuttakeSub {
                 instant(() -> block.setPosition(ValuesSub.BlockIn)),
                 instant(() -> outtake.setVelocity(OuttakeRPM)),
                 instant(() -> block.setPosition(ValuesSub.BlockOut)),
-                waitMs(1000),
-                waitMs(3500),
+                waitMs(4000),
                 instant(() -> block.setPosition(ValuesSub.BlockIn)),
                 instant(() -> outtake.setVelocity(0))
         );
