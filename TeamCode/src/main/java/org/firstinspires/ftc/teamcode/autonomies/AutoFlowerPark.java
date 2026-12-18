@@ -88,7 +88,7 @@ public class AutoFlowerPark extends OpMode {
         return line(startPose, scorePose).linear(startPose, scorePose).constant(startPose);
     }
     private Path flower() {
-        return line(scorePose, flowerPose1).linear(scorePose, flowerPose1).facingPoint(flowerPose1).with(Constants.foresightConfig.maxPathSpeed.at(0.5));
+        return line(scorePose, flowerPose1).linear(scorePose, flowerPose1).constant(flowerPose1).with(Constants.foresightConfig.maxPathSpeed.at(0.5));
     }
     private Path flowerToScore() {
         return line(flowerPose1, scorePose).linear(flowerPose1, scorePose).constant(scorePose);

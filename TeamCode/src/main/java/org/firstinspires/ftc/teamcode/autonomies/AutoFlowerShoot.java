@@ -23,10 +23,9 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 
 import com.pedropathing.ivy.Command;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
 
 @Autonomous(name = "AutoFlowerhoot", group = "Autonomous")
-public class AutoFlowerShoot extends OpMode {
+public class AutoFlowerShoot  extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(86.4109, 133.579, 90);
@@ -94,7 +93,7 @@ public class AutoFlowerShoot extends OpMode {
         return line(startPose, scorePose).linear(startPose, scorePose).constant(startPose);
     }
     private Path flower() {
-        return line(scorePose, flowerPose1).linear(scorePose, flowerPose1).facingPoint(flowerPose1).with(Constants.foresightConfig.maxPathSpeed.at(0.5));
+        return line(scorePose, flowerPose1).linear(scorePose, flowerPose1).constant(flowerPose1).with(Constants.foresightConfig.maxPathSpeed.at(0.75));
     }
     private Path flowerToScore() {
         return curve(flowerPose1,scorePose2Control1, scorePose2).linear(flowerPose1, scorePose2).constant(scorePose2);
